@@ -1,6 +1,14 @@
 ﻿var content = File.ReadAllText(args[0]);
 var lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
+var cfgs = new Dictionary<int, Config>
+{
+	{ 1, new() { Fst = "I", Fth = "IV", Ffh = "V", Sx = "I" } },
+	{ 2, new() { Fst = "X", Fth = "XL", Ffh = "L", Sx = "X", Tn = "X" } },
+	{ 3, new() { Fst = "C", Fth = "CD", Ffh = "D", Sx = "C", Tn = "C" } },
+	{ 4, new() { Fst = "M" } }
+};
+
 foreach (var l in lines)
 {
 	var op = new List<string>();
@@ -9,17 +17,8 @@ foreach (var l in lines)
 	for (var i = lts.Length - 1; i >= 0; i--)
 	{
 		var lt = (int)char.GetNumericValue(lts[i]);
-		var cfg = new Dictionary<int, Config>
-		{
-			{ 1, new () { First = "I", Forth = "IV", Fifth = "V", Sixth = "I"}},
-			{ 2, new() { First = "X", Forth = "XL", Fifth = "L", Sixth = "X", Ten = "X"}},
-			{ 3, new() { First = "C", Forth = "CD", Fifth = "D", Sixth = "C", Ten = "C"}},
-			{ 4, new () { First = "M"}}
-		};
-
-		var opChar = ToRomain(cfg[ix], lt, ix);
-
-		op.Add(string.Join("", opChar));
+		
+		op.Add(string.Join("", ToRomain(cfgs[ix], lt, ix)));
 		if (ix == lts.Length)
 		{
 			op.Reverse();
@@ -30,32 +29,24 @@ foreach (var l in lines)
 	Console.Write('\n');
 }
 
-static List<string> ToRomain(Config cfg, int lt, int ix)
+List<string> ToRomain(Config cfg, int lt, int ix)
 {
 	var oplt = new List<string>();
 	if (ix != 1 && lt == 1 )
 	{
-		oplt.Add(cfg.Ten);
+		oplt.Add(cfg.Tn);
 	}
 	else if (lt < 4 && lt != 0)
 		for (var j = 0; j < lt; j++)
-			oplt.Add(cfg.First);
+			oplt.Add(cfg.Fst);
 	else if (lt == 4)
-		oplt.Add(cfg.Forth);
+		oplt.Add(cfg.Fth);
 	else if(lt < 10 && lt != 0)
 	{
-		oplt.Add(cfg.Fifth);
-		for (var h = 5; h < lt; h++) oplt.Add(cfg.Sixth);
+		oplt.Add(cfg.Ffh);
+		for (var h = 5; h < lt; h++) oplt.Add(cfg.Sx);
 	}
-	
 	return oplt;
 }
 
-record Config
-{
-	public string First;
-	public string Forth;
-	public string Fifth;
-	public string Sixth;
-	public string Ten;
-}
+record Config { public string Fst; public string Fth; public string Ffh; public string Sx; public string Tn; }
