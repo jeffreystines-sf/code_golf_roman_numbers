@@ -11,25 +11,25 @@ var x = new Dictionary<int, string[]>
 p.ToList().ForEach(l =>
 {
 	List<string> op = [];
-	var ix = 1;
-	foreach (var ch in l.ToArray().Reverse().Select(c => c))
+	var i = 1;
+	foreach (var h in l.Reverse())
 	{
-		var lt = (int)char.GetNumericValue(ch);
+		var lt = (int)char.GetNumericValue(h);
 		op.Add(string.Join("",
 			lt switch
 			{
-				1 when ix != 1 => [x[ix][4]],
-				< 4 when lt != 0 => Enumerable.Repeat(x[ix][0], lt).ToArray(),
-				4 => [x[ix][1]],
-				< 10 when lt != 0 => [x[ix][2], ..Enumerable.Repeat(x[ix][3], lt - 5)],
+				1 when i != 1 => [x[i][4]],
+				< 4 when lt != 0 => Enumerable.Repeat(x[i][0], lt).ToArray(),
+				4 => [x[i][1]],
+				< 10 when lt != 0 => [x[i][2], ..Enumerable.Repeat(x[i][3], lt - 5)],
 				_ => []
 			}));
-		if (ix == l.Length)
+		if (i == l.Length)
 		{
 			op.Reverse();
 			Console.Write(string.Join("", op));
 		}
-		ix++;
+		i++;
 	}
 	Console.Write('\n');
 });
