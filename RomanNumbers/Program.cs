@@ -1,4 +1,4 @@
-﻿var p = File.ReadAllLines(args[0]);
+﻿var p = ReadAllLines(args[0]);
 
 string[][] x =
 [
@@ -23,5 +23,5 @@ foreach (var l in p)
 			o;
 		i++;
 	}
-	Console.WriteLine(o);
+	WriteLine(o);
 }
