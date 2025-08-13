@@ -15,7 +15,15 @@ p.ToList().ForEach(l =>
 	foreach (var ch in l.ToArray().Reverse().Select(c => c))
 	{
 		var lt = (int)char.GetNumericValue(ch);
-		op.Add(string.Join("", R(cfgs[ix], lt, ix)));
+		op.Add(string.Join("",
+			lt switch
+			{
+				1 when ix != 1 => [cfgs[ix][4]],
+				< 4 when lt != 0 => Enumerable.Repeat(cfgs[ix][0], lt).ToArray(),
+				4 => [cfgs[ix][1]],
+				< 10 when lt != 0 => [cfgs[ix][2], ..Enumerable.Repeat(cfgs[ix][3], lt - 5)],
+				_ => []
+			}));
 		if (ix == l.Length)
 		{
 			op.Reverse();
@@ -25,13 +33,3 @@ p.ToList().ForEach(l =>
 	}
 	Console.Write('\n');
 });
-
-string[] R(string[] c, int lt, int ix) =>
-	lt switch
-	{
-		1 when ix != 1 => [c[4]],
-		< 4 when lt != 0 => Enumerable.Repeat(c[0], lt).ToArray(),
-		4 => [c[1]],
-		< 10 when lt != 0 => [c[2], ..Enumerable.Repeat(c[3], lt - 5)],
-		_ => []
-	};
