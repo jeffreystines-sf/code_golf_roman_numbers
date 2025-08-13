@@ -1,5 +1,5 @@
 ﻿var content = File.ReadAllText(args[0]);
-var lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var p = content.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
 var cfgs = new Dictionary<int, Config>
 {
@@ -9,17 +9,16 @@ var cfgs = new Dictionary<int, Config>
 	{ 4, new() { Fst = "M" } }
 };
 
-foreach (var l in lines)
+p.ToList().ForEach(l =>
 {
 	var op = new List<string>();
-	var lts = l.AsSpan();
+	var w = l.AsSpan();
 	var ix = 1;
-	for (var i = lts.Length - 1; i >= 0; i--)
+	for (var i = w.Length - 1; i >= 0; i--)
 	{
-		var lt = (int)char.GetNumericValue(lts[i]);
-		
+		var lt = (int)char.GetNumericValue(w[i]);
 		op.Add(string.Join("", ToRomain(cfgs[ix], lt, ix)));
-		if (ix == lts.Length)
+		if (ix == w.Length)
 		{
 			op.Reverse();
 			Console.Write(string.Join("", op));
@@ -27,7 +26,7 @@ foreach (var l in lines)
 		ix++;
 	}
 	Console.Write('\n');
-}
+});
 
 List<string> ToRomain(Config cfg, int lt, int ix)
 {
