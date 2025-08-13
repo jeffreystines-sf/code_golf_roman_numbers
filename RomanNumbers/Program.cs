@@ -10,24 +10,24 @@ string[][] x =
 
 p.ToList().ForEach(l =>
 {
-	List<string> op = [];
+	List<string> o = [];
 	var i = 1;
 	foreach (var h in l.Reverse())
 	{
-		var lt=h-'0';
-		op.Add(string.Join("",
-			lt switch
+		var e=h-'0';
+		o.Add(string.Join("",
+			e switch
 			{
 				1 when i != 1 => [x[i-1][4]],
-				< 4 when lt != 0 => Enumerable.Repeat(x[i-1][0], lt),
+				< 4 when e != 0 => Enumerable.Repeat(x[i-1][0], e),
 				4 => [x[i-1][1]],
-				< 10 when lt != 0 => [x[i-1][2], ..Enumerable.Repeat(x[i-1][3], lt - 5)],
+				< 10 when e != 0 => [x[i-1][2], ..Enumerable.Repeat(x[i-1][3], e - 5)],
 				_ => []
 			}));
 		if (i == l.Length)
 		{
-			op.Reverse();
-			Console.Write(string.Join("", op));
+			o.Reverse();
+			Console.Write(string.Join("", o));
 		}
 		i++;
 	}
