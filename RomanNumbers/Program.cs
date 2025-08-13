@@ -24,28 +24,18 @@ p.ToList().ForEach(l =>
 		}
 		ix++;
 	}
-	
 	Console.Write('\n');
 });
 
-List<string> ToRomain(Config cfg, int lt, int ix)
-{
-	var oplt = new List<string>();
-	if (ix != 1 && lt == 1 )
+string[] ToRomain(Config cfg, int lt, int ix) =>
+	lt switch
 	{
-		oplt.Add(cfg.Tn);
-	}
-	else if (lt < 4 && lt != 0)
-		for (var j = 0; j < lt; j++)
-			oplt.Add(cfg.Fst);
-	else if (lt == 4)
-		oplt.Add(cfg.Fth);
-	else if(lt < 10 && lt != 0)
-	{
-		oplt.Add(cfg.Ffh);
-		for (var h = 5; h < lt; h++) oplt.Add(cfg.Sx);
-	}
-	return oplt;
-}
+		1 when ix != 1 => [cfg.Tn],
+		< 4 when lt != 0 => Enumerable.Repeat(cfg.Fst, lt).ToArray(),
+		4 => [cfg.Fth],
+		< 10 when lt != 0 => (new[] { cfg.Ffh })
+			.Concat(Enumerable.Repeat(cfg.Sx, lt - 5)).ToArray(),
+		_ => []
+	};
 
 record Config { public string Fst; public string Fth; public string Ffh; public string Sx; public string Tn; }
