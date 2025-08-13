@@ -1,128 +1,61 @@
-﻿if (args.Length == 0)
-{
-	Console.WriteLine("Please provide a file path as an argument.");
-	return;
-}
-
-var filePath = args[0];
-if (!File.Exists(filePath))
-{
-	Console.WriteLine($"File not found: {filePath}");
-	return;
-}
-// TODO: Remove Above code
-var content = File.ReadAllText(filePath);
+﻿var content = File.ReadAllText(args[0]);
 var lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
-foreach (var line in lines)
+foreach (var l in lines)
 {
-	Console.WriteLine(line);  // TODO: Remove
-
-	var outputLine = new List<string>();
-	var characters = line.AsSpan();
-	var place = 1;
-	for (var i = characters.Length - 1; i >= 0; i--)
+	var op = new List<string>();
+	var lts = l.AsSpan();
+	var ix = 1;
+	for (var i = lts.Length - 1; i >= 0; i--)
 	{
-		var character = (int)char.GetNumericValue(characters[i]);
-		var outputCharacter = new List<string>();
-		if (place == 1)
+		var lt = (int)char.GetNumericValue(lts[i]);
+		var cfg = new Dictionary<int, Config>
 		{
-			if (character < 4)
-			{
-				for (var j = 0; j < character; j++)
-				{
-					outputCharacter.Add("I");
-				}
-			}
-			else if (character == 4)
-			{
-				outputCharacter.Add("IV");
-			}
-			else if(character < 10)
-			{
-				outputCharacter.Add("V");
-				for (var h = 5; h < character; h++)
-				{
-					outputCharacter.Add("I");
-				}
-			}
-		}
-		else if (place == 2)
-		{
-			if (character < 4)
-			{
-				for (var j = 0; j < character; j++)
-				{
-					outputCharacter.Add("X");
-				}
-			}
-			else if(character == 4)
-			{
-				outputCharacter.Add("XL");
-			}
-			else if(character == 5)
-			{
-				outputCharacter.Add("L");
-			}
-			else if(character < 10)
-			{
-				outputCharacter.Add("L");
-				for (var h = 5; h < character; h++)
-				{
-					outputCharacter.Add("X");
-				}
-			}
-			else
-			{
-				outputCharacter.Add("X");
-			}
-		}
-		else if (place == 3)
-		{
-			if (character < 4)
-			{
-				for (var j = 0; j < character; j++)
-				{
-					outputCharacter.Add("C");
-				}
-			}
-			else if(character == 4)
-			{
-				outputCharacter.Add("CD");
-			}
-			else if(character == 5)
-			{
-				outputCharacter.Add("D");
-			}
-			else if(character < 10)
-			{
-				outputCharacter.Add("D");
-				for (var h = 5; h < character; h++)
-				{
-					outputCharacter.Add("C");
-				}
-			}
-			else
-			{
-				outputCharacter.Add("C");
-			}
-		}
-		else if (place == 4)
-		{
-			for (var j = 0; j < character; j++)
-			{
-				outputCharacter.Add("M");
-			}
-		}
+			{ 1, new () { First = "I", Forth = "IV", Fifth = "V", Sixth = "I"}},
+			{ 2, new() { First = "X", Forth = "XL", Fifth = "L", Sixth = "X", Ten = "X"}},
+			{ 3, new() { First = "C", Forth = "CD", Fifth = "D", Sixth = "C", Ten = "C"}},
+			{ 4, new () { First = "M"}}
+		};
 
-		outputLine.Add(string.Join("", outputCharacter));
-		if (place == characters.Length)
+		var opChar = ToRomain(cfg[ix], lt, ix);
+
+		op.Add(string.Join("", opChar));
+		if (ix == lts.Length)
 		{
-			outputLine.Reverse();
-			Console.Write(string.Join("", outputLine));
-			break;
+			op.Reverse();
+			Console.Write(string.Join("", op));
 		}
-		place++;
+		ix++;
 	}
 	Console.Write('\n');
+}
+
+static List<string> ToRomain(Config cfg, int lt, int ix)
+{
+	var oplt = new List<string>();
+	if (ix != 1 && lt == 1 )
+	{
+		oplt.Add(cfg.Ten);
+	}
+	else if (lt < 4 && lt != 0)
+		for (var j = 0; j < lt; j++)
+			oplt.Add(cfg.First);
+	else if (lt == 4)
+		oplt.Add(cfg.Forth);
+	else if(lt < 10 && lt != 0)
+	{
+		oplt.Add(cfg.Fifth);
+		for (var h = 5; h < lt; h++) oplt.Add(cfg.Sixth);
+	}
+	
+	return oplt;
+}
+
+record Config
+{
+	public string First;
+	public string Forth;
+	public string Fifth;
+	public string Sixth;
+	public string Ten;
 }
