@@ -1,12 +1,12 @@
 ﻿var p = File.ReadAllLines(args[0]);
 
-var x = new[]
-{
-	new[] { "I", "IV", "V", "I" },
-	new[] { "X", "XL", "L", "X", "X" },
-	new[] { "C", "CD", "D", "C", "C" },
-	new[] { "M" }
-};
+string[][] x =
+[
+	["I", "IV", "V", "I"],
+	["X", "XL", "L", "X", "X"],
+	["C", "CD", "D", "C", "C"],
+	["M"]
+];
 
 p.ToList().ForEach(l =>
 {
