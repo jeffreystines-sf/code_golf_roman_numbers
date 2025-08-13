@@ -12,19 +12,19 @@ var cfgs = new Dictionary<int, Config>
 p.ToList().ForEach(l =>
 {
 	var op = new List<string>();
-	var w = l.AsSpan();
 	var ix = 1;
-	for (var i = w.Length - 1; i >= 0; i--)
+	foreach (var ch in l.ToArray().Reverse().Select(c => c))
 	{
-		var lt = (int)char.GetNumericValue(w[i]);
+		var lt = (int)char.GetNumericValue(ch);
 		op.Add(string.Join("", ToRomain(cfgs[ix], lt, ix)));
-		if (ix == w.Length)
+		if (ix == l.Length)
 		{
 			op.Reverse();
 			Console.Write(string.Join("", op));
 		}
 		ix++;
 	}
+	
 	Console.Write('\n');
 });
 
