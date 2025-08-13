@@ -21,11 +21,7 @@ foreach (var l in p)
 			e == 4 ? x[i - 1][1] + o :
 			e < 10 && e != 0 ? x[i - 1][2] + new string(x[i - 1][3][0], e - 5) + o :
 			o;
-		if (i == l.Length)
-		{
-			Console.Write(o);
-		}
 		i++;
 	}
-	Console.Write('\n');
+	Console.WriteLine(o);
 }
